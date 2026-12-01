@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+
+            <h2 class="text-center mb-4">Form Pemesanan</h2>
+            <p class="text-center text-muted mb-4">
+                Silakan isi data berikut untuk memesan produk ZakClouth.
+            </p>
+
+            {% with pesan = get_flashed_messages(with_categories=true) %}
+                {% for kategori, isi in pesan %}
+                    <div class="alert alert-{{ kategori }}">
+                        {{ isi }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    {{ form.nama.label(class="form-label") }}
+                    {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else "")) }}
+
+                    {% for error in form.nama.errors %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}
+
+                    {% for error in form.email.errors %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.produk.label(class="form-label") }}
+                    {{ form.produk(class="form-select" + (" is-invalid" if form.produk.errors else "")) }}
+
+                    {% for error in form.produk.errors %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.jumlah.label(class="form-label") }}
+                    {{ form.jumlah(class="form-control" + (" is-invalid" if form.jumlah.errors else "")) }}
+
+                    {% for error in form.jumlah.errors %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.alamat.label(class="form-label") }}
+                    {{ form.alamat(class="form-control" + (" is-invalid" if form.alamat.errors else ""), rows="4") }}
+
+                    {% for error in form.alamat.errors %}
+                        <div class="invalid-feedback">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-dark btn-lg") }}
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
